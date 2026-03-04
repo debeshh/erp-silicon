@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statement of Purpose</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#ececec;
+      color:#404040;
+    }
+
+    .page{
+      width:min(1280px, 98%);
+      margin:14px auto;
+    }
+
+    .top{
+      display:flex;
+      justify-content:flex-end;
+      margin-bottom:8px;
+    }
+
+    .back-link{
+      text-decoration:none;
+      color:#3c8dbc;
+      font-size:14px;
+      font-weight:500;
+    }
+
+    h1{
+      font-size:36px;
+      font-weight:400;
+      margin-bottom:14px;
+      color:#4b4b4b;
+    }
+
+    .form-row{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+
+    .form-row label{
+      font-size:20px;
+      font-weight:600;
+      min-width:280px;
+    }
+
+    select{
+      width:430px;
+      height:44px;
+      border:1px solid #d5d5d5;
+      background:#fff;
+      color:#555;
+      font-size:20px;
+      padding:0 14px;
+      outline:none;
+    }
+
+    .show-btn,
+    .save-btn,
+    .submit-btn{
+      border:none;
+      border-radius:4px;
+      cursor:pointer;
+      color:#fff;
+      font-size:18px;
+      line-height:1;
+      padding:13px 20px;
+      font-weight:500;
+    }
+
+    .show-btn{
+      background:#3c8dbc;
+    }
+
+    .actions{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:10px;
+    }
+
+    .save-btn{
+      background:#62c5e4;
+      padding:11px 16px;
+      font-size:16px;
+    }
+
+    .submit-btn{
+      background:#70c58d;
+      padding:11px 18px;
+      font-size:16px;
+    }
+
+    @media (max-width:900px){
+      h1{
+        font-size:28px;
+      }
+
+      .form-row{
+        flex-wrap:wrap;
+        gap:10px;
+      }
+
+      .form-row label{
+        min-width:auto;
+        font-size:16px;
+      }
+
+      select{
+        width:100%;
+        height:40px;
+        font-size:15px;
+      }
+
+      .show-btn,
+      .save-btn,
+      .submit-btn{
+        font-size:14px;
+        padding:10px 12px;
+      }
+
+      .actions{
+        gap:10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <a class="back-link" href="../dashboard.html">← Back to Dashboard</a>
+    </div>
+
+    <h1>Statement of Purpose</h1>
+
+    <div class="form-row">
+      <label for="session">Academic Session:</label>
+      <select id="session" name="session">
+        <option value="2025-26" selected>2025-26</option>
+        <option value="2024-25">2024-25</option>
+      </select>
+      <button type="button" class="show-btn">Show</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="save-btn">💾 SAVE</button>
+      <button type="button" class="submit-btn">✈ SAVE AND SUBMIT</button>
+    </div>
+  </div>
+</body>
+</html>

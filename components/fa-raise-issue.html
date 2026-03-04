@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Advisor - Raise Issue</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#efefef;
+      color:#4d4d4d;
+    }
+
+    .page{
+      width:min(1280px, 98%);
+      margin:12px auto;
+    }
+
+    .top-tools{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:8px;
+    }
+
+    .raise-btn{
+      border:none;
+      background:#3c9fce;
+      color:#fff;
+      font-size:14px;
+      font-weight:600;
+      border-radius:4px;
+      padding:8px 14px;
+      cursor:pointer;
+    }
+
+    .back-link{
+      text-decoration:none;
+      color:#3c8dbc;
+      font-size:14px;
+      font-weight:500;
+    }
+
+    .table-shell{
+      background:#f6f6f6;
+      border:1px solid #d6d6d6;
+    }
+
+    .table-top-line{
+      border-top:3px solid #3c8dbc;
+      margin-bottom:0;
+    }
+
+    .table-controls{
+      padding:12px;
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      align-items:center;
+      gap:12px;
+      font-size:13px;
+      color:#555;
+    }
+
+    .records-wrap,
+    .search-wrap{
+      display:flex;
+      align-items:center;
+      gap:4px;
+    }
+
+    .records-wrap{
+      justify-self:center;
+    }
+
+    .search-wrap{
+      justify-self:end;
+    }
+
+    select,
+    input{
+      height:28px;
+      border:1px solid #d3d3d3;
+      background:#fff;
+      color:#444;
+      padding:0 8px;
+      font-size:13px;
+      outline:none;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      table-layout:fixed;
+      font-size:13px;
+    }
+
+    th{
+      background:#3c8dbc;
+      color:#fff;
+      font-weight:700;
+      padding:8px;
+      border-right:1px solid #77b1cf;
+      border-bottom:1px solid #d6d6d6;
+      text-align:center;
+    }
+
+    th:last-child{
+      border-right:none;
+    }
+
+    td{
+      background:#f4f4f4;
+      border-top:1px solid #e0e0e0;
+      border-bottom:1px solid #e0e0e0;
+      padding:8px;
+      color:#5a5a5a;
+    }
+
+    .table-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:8px 12px;
+      border-top:1px solid #d9d9d9;
+    }
+
+    .add-btn{
+      border:none;
+      background:#3c8dbc;
+      color:#fff;
+      border-radius:4px;
+      font-size:14px;
+      padding:6px 12px;
+      cursor:pointer;
+    }
+
+    .pager{
+      display:flex;
+      align-items:center;
+    }
+
+    .pager button{
+      border:1px solid #dadada;
+      background:#f3f3f3;
+      color:#888;
+      font-size:13px;
+      padding:6px 12px;
+      cursor:not-allowed;
+    }
+
+    .pager button + button{
+      border-left:none;
+    }
+
+    @media (max-width:768px){
+      .table-controls{
+        grid-template-columns:1fr;
+        gap:8px;
+      }
+
+      .records-wrap,
+      .search-wrap{
+        justify-self:start;
+      }
+
+      th,
+      td,
+      .table-controls,
+      .add-btn,
+      .raise-btn{
+        font-size:12px;
+      }
+
+      .table-footer{
+        flex-wrap:wrap;
+        gap:8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-tools">
+      <button type="button" class="raise-btn">Raise Issue</button>
+      <a class="back-link" href="../dashboard.html">← Back to Dashboard</a>
+    </div>
+
+    <section class="table-shell">
+      <div class="table-top-line"></div>
+
+      <div class="table-controls">
+        <div>Showing 0 to 0 of 0 entries</div>
+        <div class="records-wrap">
+          <select aria-label="records per page">
+            <option selected>10</option>
+            <option>25</option>
+            <option>50</option>
+          </select>
+          <span>records per page</span>
+        </div>
+        <label class="search-wrap">Search:
+          <input type="text" aria-label="search">
+        </label>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:10%;">Sl No.</th>
+            <th style="width:25%;">Issue date</th>
+            <th style="width:25%;">Staff name</th>
+            <th style="width:40%;">Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="4">No data available in table</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="table-footer">
+        <button type="button" class="add-btn">+ Add</button>
+        <div class="pager">
+          <button type="button" disabled>Previous</button>
+          <button type="button" disabled>Next</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

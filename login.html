@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESTCampus</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#e57870;
+overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+background:#5a3f33;
+color:white;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-weight:600;
+}
+
+.logo{
+background:#111;
+padding:5px 12px;
+font-size:14px;
+}
+
+.title{
+font-size:20px;
+}
+
+/* ================= LOGIN BLOCK ================= */
+
+.login-section{
+display:flex;
+justify-content:center;
+padding:50px 20px;
+}
+
+.login-container{
+background:#f2f2f2;
+width:1100px;
+max-width:100%;
+border-radius:10px;
+display:flex;
+box-shadow:0 20px 30px rgba(0,0,0,0.2);
+overflow:hidden;
+}
+
+.login-left{
+flex:1;
+padding:50px;
+}
+
+.login-left h2{
+color:#d95f58;
+margin-bottom:30px;
+font-size:32px;
+}
+
+.login-left h2:after{
+content:"";
+display:block;
+width:60px;
+height:4px;
+background:#e99f82;
+margin-top:10px;
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+label{
+font-size:14px;
+font-weight:600;
+display:block;
+margin-bottom:8px;
+}
+
+input, select{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:4px;
+}
+
+button{
+background:#d95f58;
+color:white;
+padding:10px 25px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+margin:10px auto 0;
+display:block;
+}
+
+.login-right{
+flex:1.3;
+position:relative;
+overflow:hidden;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+background-size:cover;
+background-position:center;
+opacity:0;
+transition:opacity 0.8s ease;
+}
+
+.slide.active{
+opacity:1;
+}
+
+.dots{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:8px;
+}
+
+.dot{
+width:8px;
+height:8px;
+background:black;
+border-radius:50%;
+opacity:0.5;
+cursor:pointer;
+}
+
+.dot.active{
+opacity:1;
+background:#6fc8d3;
+}
+
+.arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+width:36px;
+height:36px;
+border:none;
+border-radius:50%;
+background:rgba(0,0,0,0.5);
+color:#fff;
+font-size:22px;
+line-height:1;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+z-index:5;
+padding:0;
+}
+
+.arrow.left{
+left:14px;
+}
+
+.arrow.right{
+right:14px;
+}
+
+.arrow:hover{
+background:rgba(0,0,0,0.7);
+}
+
+/* ================= MODULE CARDS ================= */
+
+.modules{
+background:#efefef;
+padding:50px 20px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:40px;
+}
+
+.module-card{
+background:white;
+padding:40px;
+text-align:center;
+box-shadow:0 10px 15px rgba(0,0,0,0.1);
+border-radius:5px;
+position:relative;
+padding-top:58px;
+margin-top:40px;
+}
+
+.circle{
+width:92px;
+height:92px;
+background:#d84a34;
+border-radius:50%;
+margin:0;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:34px;
+position:absolute;
+left:50%;
+top:0;
+transform:translate(-50%,-50%);
+}
+
+.module-card h3{
+margin-bottom:15px;
+letter-spacing:2px;
+}
+
+.module-card ul{
+text-align:left;
+margin-top:10px;
+}
+
+/* Footer */
+
+.footer{
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+font-size:12px;
+background:#f7f7f7;
+border-top:2px solid #d95f58;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+.login-container{
+flex-direction:column;
+}
+
+.login-right{
+height:300px;
+}
+
+.modules{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:600px){
+.modules{
+grid-template-columns:1fr;
+}
+}
+
+/* ===== LOADER (NO UI CHANGE) ===== */
+
+.loader-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.loader{
+border:6px solid #f3f3f3;
+border-top:6px solid #d95f58;
+border-radius:50%;
+width:60px;
+height:60px;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">Silicon University</div>
+<div class="title">SiliconTech is a Unit of Silicon University</div>
+</div>
+
+<section class="login-section">
+
+<div class="login-container">
+
+<div class="login-left">
+<h2>Login</h2>
+
+<div class="form-group">
+<label>USER NAME</label>
+<input type="text" id="username">
+</div>
+
+<div class="form-group">
+<label>PASSWORD</label>
+<input type="password" id="password">
+</div>
+
+<div class="form-group">
+<label>INSTITUTE</label>
+<select>
+<option>SiliconTech is a Unit of Silicon University</option>
+<option>Silicon Institute of Technology Sambalpur</option>
+<option>Silicon Institute Trust</option>
+</select>
+</div>
+
+<button onclick="login()">Sign in</button>
+
+</div>
+
+<div class="login-right">
+
+<div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1523580494863-6f3031224c94');"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7');"></div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d');"></div>
+
+<button class="arrow left" type="button" onclick="prevSlide()" aria-label="Previous slide">‹</button>
+<button class="arrow right" type="button" onclick="nextSlide()" aria-label="Next slide">›</button>
+
+<div class="dots"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="modules">
+<!-- SAME MODULES KEPT -->
+<div class="module-card"><div class="circle">👤</div><h3>HRMS</h3><ul><li>Employee Profile</li><li>Attendance</li><li>Leave</li></ul></div>
+<div class="module-card"><div class="circle">💼</div><h3>BUDGET</h3><ul><li>Planning</li><li>Workflow</li><li>Utilization</li></ul></div>
+<div class="module-card"><div class="circle">₹</div><h3>EXPENSES</h3><ul><li>Advance</li><li>Settlement</li><li>Tracking</li></ul></div>
+<div class="module-card"><div class="circle">🚚</div><h3>TRANSPORT</h3><ul><li>Vehicle</li><li>Route</li><li>Driver</li><li>Tracking</li></ul></div>
+<div class="module-card"><div class="circle">💰</div><h3>FINANCE</h3><ul><li>Approvals</li><li>Payment</li><li>Collection</li><li>Reports</li></ul></div>
+<div class="module-card"><div class="circle">🧾</div><h3>PAYROLL</h3><ul><li>Calculation</li><li>Payment</li></ul></div>
+</section>
+
+<div class="footer">
+<div>Copyright © Edusols 2013-2018</div>
+<div>Product Version 2.0</div>
+</div>
+
+<!-- LOADER -->
+<div class="loader-overlay" id="loader">
+<div class="loader"></div>
+</div>
+
+<script>
+function login(){
+const user=document.getElementById("username").value;
+const pass=document.getElementById("password").value;
+
+if(user==="22bcsd92" && pass==="password"){
+document.getElementById("loader").style.display="flex";
+setTimeout(()=>{
+localStorage.setItem("loggedIn","true");
+window.location.href="dashboard.html";
+},1500);
+}else{
+alert("Invalid Credentials");
+}
+}
+
+const slides=document.querySelectorAll('.slide');
+const dotsContainer=document.querySelector('.dots');
+let current=0;
+
+slides.forEach((_,index)=>{
+let dot=document.createElement('div');
+dot.classList.add('dot');
+if(index===0) dot.classList.add('active');
+dot.addEventListener('click',()=>showSlide(index));
+dotsContainer.appendChild(dot);
+});
+
+function showSlide(index){
+slides[current].classList.remove('active');
+dotsContainer.children[current].classList.remove('active');
+current=index;
+slides[current].classList.add('active');
+dotsContainer.children[current].classList.add('active');
+}
+
+function prevSlide(){
+let prev=(current-1+slides.length)%slides.length;
+showSlide(prev);
+}
+
+function nextSlide(){
+let next=(current+1)%slides.length;
+showSlide(next);
+}
+
+setInterval(()=>{
+nextSlide();
+},4000);
+</script>
+
+</body>
+</html>

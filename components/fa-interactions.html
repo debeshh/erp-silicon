@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Advisor Interactions</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#efefef;
+      color:#4b4b4b;
+    }
+
+    .page{
+      max-width:1200px;
+      margin:0 auto;
+      padding:12px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:flex-end;
+      margin-bottom:10px;
+    }
+
+    .back-link{
+      text-decoration:none;
+      color:#3c8dbc;
+      font-size:14px;
+      font-weight:500;
+    }
+
+    .panel{
+      border:1px solid #d7d7d7;
+      background:#f3f3f3;
+      display:grid;
+      grid-template-columns:96px 1fr;
+      min-height:540px;
+    }
+
+    .student-strip{
+      border-right:1px solid #d9d9d9;
+      background:#ececec;
+      padding:12px 10px;
+    }
+
+    .student-strip img{
+      width:52px;
+      height:82px;
+      object-fit:cover;
+      display:block;
+      margin:0 auto 8px;
+      border:1px solid #cfcfcf;
+    }
+
+    .student-meta{
+      font-size:16px;
+      line-height:1.22;
+      color:#3f3f3f;
+      word-break:break-word;
+    }
+
+    .content{
+      padding:10px 12px;
+    }
+
+    .tab{
+      width:max-content;
+      background:#ececec;
+      border:1px solid #d9d9d9;
+      border-top:3px solid #3c8dbc;
+      color:#6a6a6a;
+      font-size:16px;
+      padding:8px 18px;
+      margin-bottom:10px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0 7px;
+    }
+
+    th,
+    td{
+      background:#e7e7e7;
+      border:1px solid #d7d7d7;
+      font-size:12px;
+      line-height:1.35;
+      color:#4a4a4a;
+      text-align:left;
+      padding:8px 10px;
+      font-weight:400;
+    }
+
+    th{
+      font-weight:600;
+    }
+
+    @media (max-width:768px){
+      .panel{
+        grid-template-columns:1fr;
+      }
+
+      .student-strip{
+        border-right:none;
+        border-bottom:1px solid #d9d9d9;
+        display:flex;
+        align-items:center;
+        gap:10px;
+      }
+
+      .student-strip img{
+        width:48px;
+        height:72px;
+        margin:0;
+      }
+
+      .student-meta,
+      .tab,
+      th,
+      td{
+        font-size:13px;
+      }
+
+      .tab{
+        padding:8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <a class="back-link" href="../dashboard.html">← Back to Dashboard</a>
+    </div>
+
+    <div class="panel">
+      <aside class="student-strip">
+        <img src="https://i.imgur.com/SY8rL0E.png" alt="Student">
+        <div class="student-meta">
+          DEBESH<br>
+          BEHERA<br>
+          2202-2026<br>
+          CSE<br>
+          8 SEM
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="tab">Earlier Interactions</div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>No of subjects where attendance &lt;75% ( current semester)</td></tr>
+            <tr><td>Total No of Lab classes Absent (current semester)</td></tr>
+            <tr><td>Finance: Other Dues(Dues pending)</td></tr>
+            <tr><td>Finance: Institute Fees(Dues pending)</td></tr>
+            <tr><td>Finance: Hostel Dues(Dues pending)</td></tr>
+            <tr><td>Finance: Food Court Dues(Dues Pending)</td></tr>
+            <tr><td>ERP Access: No.of times Parent Login (Last 1 Months)</td></tr>
+            <tr><td>No of Issue Raised By Staff</td></tr>
+            <tr><td>No of Issue Raised By Advisee</td></tr>
+            <tr><td>Library: No of books Non-Return</td></tr>
+            <tr><td>Library: No of times visited library (current semester)</td></tr>
+            <tr><td>Canteen: No. of Guest Meal (current semester)</td></tr>
+            <tr><td>Canteen: No of Breakfast Skip ( current semester)</td></tr>
+            <tr><td>Canteen: No of Dinner Skip ( current semester)</td></tr>
+            <tr><td>Residence: No of Absent ( current semester)</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registered Subjects</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#ececec;
+      color:#4a4a4a;
+    }
+
+    .header{
+      background:#3c8dbc;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      min-height:54px;
+      padding:0 14px;
+    }
+
+    .header-left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:0;
+    }
+
+    .logo{
+      background:#0f1114;
+      color:#fff;
+      font-size:14px;
+      padding:8px 12px;
+      border-radius:2px;
+      white-space:nowrap;
+    }
+
+    .title{
+      font-size:18px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .header-right{
+      font-size:13px;
+      white-space:nowrap;
+      opacity:0.95;
+    }
+
+    .page{
+      padding:12px;
+    }
+
+    .tools{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:8px;
+      gap:10px;
+    }
+
+    .tools h1{
+      font-size:34px;
+      font-weight:400;
+    }
+
+    .back-link{
+      text-decoration:none;
+      color:#3c8dbc;
+      font-size:14px;
+      font-weight:500;
+    }
+
+    .filters{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:10px;
+    }
+
+    .filters label{
+      font-size:20px;
+      font-weight:600;
+    }
+
+    .filters select{
+      width:180px;
+      height:40px;
+      border:1px solid #d5d5d5;
+      background:#fff;
+      color:#555;
+      font-size:16px;
+      padding:0 10px;
+      outline:none;
+    }
+
+    .table-wrap{
+      border:1px solid #d6d6d6;
+      background:#f8f8f8;
+      overflow:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:980px;
+      font-size:13px;
+    }
+
+    th,
+    td{
+      border:1px solid #dcdcdc;
+      padding:8px;
+      text-align:left;
+      vertical-align:top;
+      background:#f2f2f2;
+      color:#575757;
+    }
+
+    th{
+      background:#efefef;
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .index-col{
+      width:34px;
+      text-align:center;
+    }
+
+    .btn{
+      border:none;
+      background:#1ba4d1;
+      color:#fff;
+      border-radius:3px;
+      font-size:12px;
+      padding:6px 12px;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+
+    .bar{
+      display:inline-block;
+      min-width:52px;
+      background:#f47f6a;
+      color:#fff;
+      font-size:12px;
+      line-height:1;
+      border-radius:2px;
+      padding:4px 6px;
+      margin-bottom:2px;
+      text-align:center;
+    }
+
+    .details-link{
+      color:#33a0d3;
+      text-decoration:none;
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .legend{
+      display:flex;
+      gap:6px;
+      margin-top:8px;
+      font-size:12px;
+      color:#fff;
+    }
+
+    .legend span{
+      display:inline-block;
+      padding:3px 8px;
+      border-radius:2px;
+    }
+
+    .low{ background:#f47f6a; }
+    .high{ background:#19b36a; }
+
+    @media (max-width:900px){
+      .title{
+        display:none;
+      }
+
+      .tools h1{
+        font-size:26px;
+      }
+
+      .filters label{
+        font-size:16px;
+      }
+
+      .filters select{
+        width:140px;
+        height:36px;
+        font-size:14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">Silicon University</div>
+      <div class="title">SiliconTech is a Unit of Silicon University</div>
+    </div>
+    <div class="header-right">DEBESH BEHERA (Student)</div>
+  </header>
+
+  <main class="page">
+    <div class="tools">
+      <h1>Registered Subjects</h1>
+      <a href="../dashboard.html" class="back-link">← Back to Dashboard</a>
+    </div>
+
+    <div class="filters">
+      <label for="semester">Semester</label>
+      <select id="semester" name="semester">
+        <option selected>8</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="index-col">#</th>
+            <th>Subject</th>
+            <th>Branch/Section</th>
+            <th>Roll No</th>
+            <th>Faculty</th>
+            <th>Attendance %(P)</th>
+            <th>Int.Mark</th>
+            <th>Course Coverage</th>
+            <th>Course Handout</th>
+            <th>Model Question</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="index-col">1</td>
+            <td>Presentation Skills &amp; Technical Seminar(BTCS-P-PJ-035)</td>
+            <td>CSE - B2</td>
+            <td>4</td>
+            <td>DR NAYAN RANJAN PAUL</td>
+            <td><span class="bar">40%</span></td>
+            <td><button class="btn">Show</button></td>
+            <td><span class="bar">38.46%</span><br><a class="details-link" href="#">Show Details</a></td>
+            <td><button class="btn">Show</button></td>
+            <td><button class="btn">Show</button></td>
+          </tr>
+          <tr>
+            <td class="index-col">2</td>
+            <td>Project Management(BTBS-T-OE-032)</td>
+            <td>CEN - A</td>
+            <td>127</td>
+            <td>DR AMAR KUMAR BEHERA</td>
+            <td><span class="bar">42.11%</span></td>
+            <td><button class="btn">Show</button></td>
+            <td><span class="bar">17.7</span><br><a class="details-link" href="#">Show Details</a></td>
+            <td><button class="btn">Show</button></td>
+            <td><button class="btn">Show</button></td>
+          </tr>
+          <tr>
+            <td class="index-col">3</td>
+            <td>Security Analysis Investment &amp; Trading(BTBS-T-OE-035)</td>
+            <td>CEN - A</td>
+            <td>10</td>
+            <td>MR SUKHENDU M PATNAIK</td>
+            <td><span class="bar">13</span></td>
+            <td><button class="btn">Show</button></td>
+            <td><span class="bar">52.27%</span><br><a class="details-link" href="#">Show Details</a></td>
+            <td><button class="btn">Show</button></td>
+            <td><button class="btn">Show</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <span class="low">0 to 79%</span>
+      <span class="high">80% to 100%</span>
+    </div>
+  </main>
+</body>
+</html>
